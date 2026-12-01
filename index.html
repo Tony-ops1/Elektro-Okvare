@@ -725,6 +725,62 @@ body{
   #authGate{background-position:center top!important}
 }
 </style>
+<style id="bozicni-slog">
+:root{
+  --b:#17633b;
+  --b2:#103f2b;
+  --bg:#edf5f0;
+  --card:rgba(255,255,255,.94);
+  --line:#d5e5d9;
+  --red:#b71c2c;
+  --orange:#c99527;
+  --green:#237348;
+  --text:#172b22;
+  --muted:#60766a;
+}
+body{
+  background-color:#dce9e2;
+  background-image:linear-gradient(180deg,rgba(244,249,245,.18),rgba(239,246,241,.35)),url("./bozicno-elektro-ozadje.png");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+header{
+  background:linear-gradient(120deg,#0d3827,#17633b 65%,#8d1d2b);
+  border-bottom:2px solid #d5b45b;
+}
+nav button.active{
+  color:#145b37;
+  box-shadow:inset 0 -3px #c99527;
+}
+button,.btn{
+  transition:filter .15s ease,transform .15s ease;
+}
+button:hover,.btn:hover{filter:brightness(1.06)}
+button.primary,.btn.primary,.btn:not(.secondary):not(.danger){
+  background:linear-gradient(135deg,#17633b,#10482f);
+}
+button.danger,.btn.danger{background:#b71c2c}
+.card,.panel,.modal,.sheet,.box{
+  border-color:#d5e5d9;
+  box-shadow:0 6px 20px rgba(14,55,35,.12);
+}
+input,select,textarea{
+  border-color:#c8d9ce;
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid rgba(201,149,39,.32);
+  border-color:#c99527;
+}
+#authGate{
+  background-color:#113b2a!important;
+  background-image:linear-gradient(180deg,rgba(10,38,27,.28),rgba(10,38,27,.42)),url("./bozicno-elektro-ozadje.png")!important;
+}
+@media(max-width:700px){
+  body{background-attachment:scroll;background-position:center top}
+}
+</style>
 </head>
 <body>
 <div id="authGate" style="position:fixed;inset:0;background:#eef3f7;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px">
