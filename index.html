@@ -694,39 +694,10 @@ main{max-width:1400px;margin:auto;padding:9px}.view{display:none}.view.active{di
 #netList{overflow:auto;min-height:60px;border:1px solid var(--line);border-radius:8px;padding:4px}#netList label{display:flex;gap:8px;align-items:flex-start;padding:7px 4px;font-size:13px;border-bottom:1px solid #eef2f5}
 #netList input{width:auto;min-height:0;margin-top:2px}.netman{display:flex;gap:6px}.netman button{border:0;border-radius:8px;background:var(--b);color:#fff;padding:0 14px;font-weight:800}
 </style>
-<style id="jesensko-elektro-ozadje">
-/* Kakovostno jesensko elektro ozadje: prosto dostopna fotografija Unsplash, brez napisov v sliki.
-   Slika ohranja razmerje stranic in se ne razteza; ni vec 5-kB vdelane sličice. */
-:root{
-  --jesen-photo:url("https://raw.githubusercontent.com/Tony-ops1/Elektro-Okvare/main/bozicno-elektro-ozadje.png");
-}
-body{
-  min-height:100dvh;
-  background-color:#e9edea;
-  background-image:linear-gradient(180deg,rgba(246,248,250,.15),rgba(244,247,249,.30)),var(--jesen-photo);
-  background-position:center center;
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
-}
-#authGate{
-  background-color:#192c3d!important;
-  background-image:linear-gradient(180deg,rgba(13,30,46,.18),rgba(13,30,46,.34)),var(--jesen-photo)!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-}
-#authGate > div{
-  background:rgba(255,255,255,.94)!important;
-  box-shadow:0 18px 65px rgba(0,0,0,.32)!important;
-}
-@media(max-width:600px){
-  body{background-attachment:scroll;background-position:center top}
-  #authGate{background-position:center top!important}
-}
-</style>
 <style id="bozicni-slog">
 :root{
+  --zimsko-ozadje:url("./bozicno-elektro-ozadje.png?v=520bbe1395");
+  --polozaj-ozadja:50% 50%;
   --b:#174b70;
   --b2:#102f4b;
   --bg:#e7f1f8;
@@ -739,18 +710,30 @@ body{
   --muted:#607687;
 }
 body{
+  isolation:isolate;
+  min-height:100vh;
+  min-height:100dvh;
   background-color:#cddfed;
-  background-image:linear-gradient(180deg,rgba(235,245,251,.02),rgba(226,239,248,.08)),url("https://raw.githubusercontent.com/Tony-ops1/Elektro-Okvare/main/bozicno-elektro-ozadje.png");
-  background-position:center center;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+body::after,#authGate{
+  background-color:#294b66;
+  background-image:var(--zimsko-ozadje);
+  background-position:var(--polozaj-ozadja);
   background-size:cover;
   background-repeat:no-repeat;
-  background-attachment:fixed;
 }
 body::before{
   content:"";
   position:fixed;
-  inset:-120px 0 0;
-  z-index:2000;
+  inset:-300px 0 0;
+  z-index:100001;
   pointer-events:none;
   background-image:
     radial-gradient(3px 3px at 40px 60px,rgba(255,255,255,.95) 50%,transparent 55%),
@@ -761,11 +744,14 @@ body::before{
   animation:bozicni-sneg 9s linear infinite;
 }
 @keyframes bozicni-sneg{
-  from{transform:translateY(-80px)}
+  from{transform:translateY(0)}
   to{transform:translateY(300px)}
 }
 header{
-  background:linear-gradient(120deg,#102f4b,#174b70 72%,#274f70);
+  background-color:#102f4b;
+  background-image:linear-gradient(100deg,rgba(8,31,53,.81),rgba(8,31,53,.49)),var(--zimsko-ozadje);
+  background-size:cover;
+  background-position:center,50% 52%;
   border-bottom:2px solid #d5bd79;
 }
 nav button.active{
@@ -789,11 +775,15 @@ input:focus,select:focus,textarea:focus{
   border-color:#b98c36;
 }
 #authGate{
-  background-color:#102f4b!important;
-  background-image:linear-gradient(180deg,rgba(11,37,59,.20),rgba(11,37,59,.34)),url("https://raw.githubusercontent.com/Tony-ops1/Elektro-Okvare/main/bozicno-elektro-ozadje.png")!important;
+  overflow-y:auto;
 }
-@media(max-width:700px){
-  body{background-attachment:scroll;background-position:center top}
+#authGate > div{
+  margin-block:auto;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 18px 65px rgba(0,0,0,.32);
+}
+@media(orientation:portrait){
+  :root{--polozaj-ozadja:31% 50%}
 }
 @media(prefers-reduced-motion:reduce){
   body::before{animation:none}
@@ -801,8 +791,8 @@ input:focus,select:focus,textarea:focus{
 </style>
 </head>
 <body>
-<div id="authGate" style="position:fixed;inset:0;background:#eef3f7;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px">
-  <div style="width:min(430px,100%);background:white;border-radius:18px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.18)">
+<div id="authGate" style="position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px">
+  <div style="width:min(430px,100%);border-radius:18px;padding:22px">
     <h2 style="margin:0 0 5px;color:#0b3a63">⚡ Elektro okvare</h2>
     <div style="color:#687a88;margin-bottom:18px">Prijava za monterje</div>
     <div id="loginBox">
