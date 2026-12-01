@@ -727,58 +727,76 @@ body{
 </style>
 <style id="bozicni-slog">
 :root{
-  --b:#17633b;
-  --b2:#103f2b;
-  --bg:#edf5f0;
-  --card:rgba(255,255,255,.94);
-  --line:#d5e5d9;
-  --red:#b71c2c;
-  --orange:#c99527;
+  --b:#174b70;
+  --b2:#102f4b;
+  --bg:#e7f1f8;
+  --card:rgba(255,255,255,.86);
+  --line:#c8dce9;
+  --red:#b72b3d;
+  --orange:#b98c36;
   --green:#237348;
-  --text:#172b22;
-  --muted:#60766a;
+  --text:#172b3b;
+  --muted:#607687;
 }
 body{
-  background-color:#dce9e2;
-  background-image:linear-gradient(180deg,rgba(244,249,245,.18),rgba(239,246,241,.35)),url("./bozicno-elektro-ozadje.png");
+  background-color:#cddfed;
+  background-image:linear-gradient(180deg,rgba(235,245,251,.10),rgba(226,239,248,.20)),url("./bozicno-elektro-ozadje.png");
   background-position:center center;
   background-size:cover;
   background-repeat:no-repeat;
   background-attachment:fixed;
 }
+body::before{
+  content:"";
+  position:fixed;
+  inset:-120px 0 0;
+  z-index:2000;
+  pointer-events:none;
+  background-image:
+    radial-gradient(3px 3px at 40px 60px,rgba(255,255,255,.95) 50%,transparent 55%),
+    radial-gradient(2px 2px at 130px 180px,rgba(255,255,255,.8) 50%,transparent 55%),
+    radial-gradient(2.5px 2.5px at 220px 110px,rgba(255,255,255,.9) 50%,transparent 55%),
+    radial-gradient(2px 2px at 310px 240px,rgba(255,255,255,.75) 50%,transparent 55%);
+  background-size:360px 300px;
+  animation:bozicni-sneg 9s linear infinite;
+}
+@keyframes bozicni-sneg{
+  from{transform:translateY(-80px)}
+  to{transform:translateY(300px)}
+}
 header{
-  background:linear-gradient(120deg,#0d3827,#17633b 65%,#8d1d2b);
-  border-bottom:2px solid #d5b45b;
+  background:linear-gradient(120deg,#102f4b,#174b70 72%,#274f70);
+  border-bottom:2px solid #d5bd79;
 }
 nav button.active{
-  color:#145b37;
-  box-shadow:inset 0 -3px #c99527;
+  color:#174b70;
+  box-shadow:inset 0 -3px #b98c36;
 }
-button,.btn{
-  transition:filter .15s ease,transform .15s ease;
-}
+button,.btn{transition:filter .15s ease,transform .15s ease}
 button:hover,.btn:hover{filter:brightness(1.06)}
 button.primary,.btn.primary,.btn:not(.secondary):not(.danger){
-  background:linear-gradient(135deg,#17633b,#10482f);
+  background:linear-gradient(135deg,#1d5e88,#174b70);
 }
-button.danger,.btn.danger{background:#b71c2c}
+button.danger,.btn.danger{background:#b72b3d}
 .card,.panel,.modal,.sheet,.box{
-  border-color:#d5e5d9;
-  box-shadow:0 6px 20px rgba(14,55,35,.12);
+  background:rgba(255,255,255,.88);
+  border-color:#c8dce9;
+  box-shadow:0 6px 20px rgba(16,47,75,.14);
 }
-input,select,textarea{
-  border-color:#c8d9ce;
-}
+input,select,textarea{border-color:#c4d7e4}
 input:focus,select:focus,textarea:focus{
-  outline:2px solid rgba(201,149,39,.32);
-  border-color:#c99527;
+  outline:2px solid rgba(185,140,54,.30);
+  border-color:#b98c36;
 }
 #authGate{
-  background-color:#113b2a!important;
-  background-image:linear-gradient(180deg,rgba(10,38,27,.28),rgba(10,38,27,.42)),url("./bozicno-elektro-ozadje.png")!important;
+  background-color:#102f4b!important;
+  background-image:linear-gradient(180deg,rgba(11,37,59,.20),rgba(11,37,59,.34)),url("./bozicno-elektro-ozadje.png")!important;
 }
 @media(max-width:700px){
   body{background-attachment:scroll;background-position:center top}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none}
 }
 </style>
 </head>
