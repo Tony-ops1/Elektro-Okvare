@@ -858,7 +858,7 @@ input:focus,select:focus,textarea:focus{
         <span style="color:#000;font-weight:900">━━</span> VN (110–400 kV)<br>
         <span style="color:#999;font-weight:900">━━</span> Napetost ni podana<br>
         <span style="color:#888;font-weight:900">┄┄</span> Druga infrastruktura (npr. kabelska kanalizacija, javna razsvetljava)<br>
-        <span style="color:#000;font-weight:900">●</span> Točke
+        <span style="color:#ff0000;font-weight:900">●</span> Točke
       </div>
       <div class="netstat">Kabelska kanalizacija in javna razsvetljava nista samodejno NN ali SN. Podatki GURS so informativni.</div>
     </div>
@@ -1778,7 +1778,7 @@ function netIsOtherId(id){
   return false;
 }
 function netLineStyle(feature){
-  if(feature.geometry&&/Point$/.test(feature.geometry.type||''))return {color:'#000000',weight:1.2,opacity:1,fillColor:'#000000',fillOpacity:1};
+  if(feature.geometry&&/Point$/.test(feature.geometry.type||''))return {color:'#ff0000',weight:1.2,opacity:1,fillColor:'#ff0000',fillOpacity:1};
   var cls=netLineClass(feature);
   var colors={vn:'#000000',nn:'#00BFFF',sn:'#ff0000',unknown:'#999999',other:'#888888'};
   return {color:colors[cls],weight:cls==='other'?2:3,opacity:cls==='other'?.6:cls==='unknown'?.82:.96,
@@ -1831,7 +1831,7 @@ function netDrawTile(key,data){
     // Potrjene napetosti in druga infrastruktura so prikazane z različnimi slogi.
     style:netLineStyle,
     pointToLayer:function(feature,latlng){
-      return L.circleMarker(latlng,{pane:'netPane',interactive:false,radius:3.5,color:'#000000',weight:1.2,fillColor:'#000000',fillOpacity:1});
+      return L.circleMarker(latlng,{pane:'netPane',interactive:false,radius:3.5,color:'#ff0000',weight:1.2,fillColor:'#ff0000',fillOpacity:1});
     }
   });
   netTileLayers[key]=layer;
